@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud — Gestión Médica Inteligente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA LATERAL IZQUIERDA (MENÚ HAMBURGUESA + PERFIL + 5 OPCIONES) -->
+    <aside id="leftSidebar" class="sidebar is-expanded" aria-label="Menú principal lateral">
+      <div class="sidebar-top">
+        <button
+          id="hamburgerBtn"
+          class="hamburger-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="sidebarContent"
+          aria-label="Alternar menú lateral"
+          title="Expandir o contraer menú"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <rect x="4" y="4" width="16" height="3.5" rx="1"></rect>
+            <rect x="4" y="10.25" width="16" height="3.5" rx="1"></rect>
+            <rect x="4" y="16.5" width="16" height="3.5" rx="1"></rect>
+          </svg>
+        </button>
+      </div>
+
+      <div id="sidebarContent" class="sidebar-content">
+        <!-- Avatar de usuario (Boceto 1) -->
+        <div class="sidebar-profile" role="region" aria-label="Perfil del paciente">
+          <div class="profile-avatar" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8.5" r="3.5"></circle>
+              <path d="M5.5 19.5c1.4-3.3 4-5 6.5-5s5.1 1.7 6.5 5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="profile-meta">
+            <span class="profile-name">Valeria Mendoza</span>
+            <span class="profile-tag">Paciente Verificado</span>
+          </div>
+        </div>
+
+        <hr class="sidebar-divider" />
+
+        <!-- 5 Opciones rectangulares del menú hamburguesa (Boceto 1) -->
+        <nav class="sidebar-nav" aria-label="Accesos rápidos del paciente">
+          <button type="button" class="sidebar-item" data-sidebar-modal="perfil">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Mi Perfil Clínico</span>
+          </button>
+
+          <button type="button" class="sidebar-item" data-sidebar-modal="historial">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Historial de Atenciones</span>
+          </button>
+
+          <button type="button" class="sidebar-item" data-sidebar-modal="recetas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M12 8v8M8 12h8"></path>
+            </svg>
+            <span>Recetas Electrónicas</span>
+          </button>
+
+          <button type="button" class="sidebar-item" data-sidebar-modal="seguros">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Cobertura y Seguros</span>
+          </button>
+
+          <button type="button" class="sidebar-item" data-sidebar-modal="ajustes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Preferencias de Cuenta</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- CONTENEDOR DERECHO: BARRA SUPERIOR + ÁREA PRINCIPAL -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <!-- Marca Conecta Salud (Separada por línea vertical como en los 3 bocetos) -->
+        <div class="brand-slot">
+          <button
+            id="brandHomeBtn"
+            type="button"
+            class="brand-btn"
+            aria-label="Conecta Salud - Ver información institucional de la plataforma"
+          >
+            <span class="brand-cross" aria-hidden="true">+</span>
+            <span>Conecta Salud</span>
+          </button>
+        </div>
+
+        <!-- Carrusel / Paginador horizontal de navegación con flechas -->
+        <nav class="topbar-nav-container" aria-label="Navegación principal de módulos">
+          <button
+            id="navPrevBtn"
+            type="button"
+            class="nav-arrow-btn nav-arrow-prev is-hidden"
+            aria-label="Ver opciones anteriores"
+            title="Opciones anteriores"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div id="topbarTabsTrack" class="topbar-tabs" role="tablist">
+            <!-- Renderizado dinámicamente según la posición de desplazamiento (0, 1 o 2) -->
+          </div>
+
+          <button
+            id="navNextBtn"
+            type="button"
+            class="nav-arrow-btn nav-arrow-next"
+            aria-label="Continuar con más opciones"
+            title="Siguientes opciones"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <!-- ÁREA DINÁMICA DE CONTENIDO -->
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <!-- Se inyecta la vista activa mediante app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL / PANTALLA DE CONFIRMACIÓN Y DETALLES -->
+  <div id="appModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Confirmación</h2>
+        <button id="modalCloseBtn" type="button" class="modal-close" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN RÁPIDA -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

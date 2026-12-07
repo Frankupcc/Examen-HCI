@@ -1,0 +1,1082 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO 60 - 30 - 10 (CONECTA SALUD)
+   60% Dominante: Azul semi-claro clínico (#D8ECFF, #4A90D9, #EBF5FF)
+   30% Secundario: Blanco puro (#FFFFFF)
+   10% Acento: Negro profundo (#111827)
+   ========================================================================== */
+
+:root {
+  /* 60% Azul semi-claro dominante */
+  --blue-bg-canvas: #DCEEFF;
+  --blue-bg-topbar: #CFE6FF;
+  --blue-bg-sidebar: #C4E0FF;
+  --blue-primary: #3B82F6;
+  --blue-primary-hover: #2563EB;
+  --blue-soft-card: #EEF6FF;
+  --blue-border: #8CC2F8;
+
+  /* 30% Blanco secundario */
+  --white-pure: #FFFFFF;
+  --white-off: #F9FCFF;
+
+  /* 10% Negro acento */
+  --black-accent: #111827;
+  --black-muted: #374151;
+  --black-border: #111827;
+
+  /* Estados semánticos discretos */
+  --success-bg: #ECFDF5;
+  --success-text: #065F46;
+  --warning-bg: #FFFBEB;
+  --warning-text: #92400E;
+
+  /* Tipografía y métricas */
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 6px 18px rgba(17, 24, 39, 0.07);
+  --transition-fast: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--blue-bg-canvas);
+  color: var(--black-accent);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--black-accent);
+  outline-offset: 2px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL (SIDEBAR IZQUIERDO + ÁREA DERECHA)
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--blue-bg-canvas);
+  border: 2px solid var(--black-border);
+}
+
+/* SIDEBAR IZQUIERDO */
+.sidebar {
+  background-color: var(--blue-bg-sidebar);
+  border-right: 2px solid var(--black-border);
+  width: 66px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s ease;
+  overflow: hidden;
+}
+
+.sidebar.is-expanded {
+  width: 245px;
+}
+
+.sidebar-top {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.15);
+}
+
+.sidebar:not(.is-expanded) .sidebar-top {
+  justify-content: center;
+}
+
+.hamburger-btn {
+  background: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--black-accent);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hamburger-btn:hover {
+  background-color: var(--blue-soft-card);
+  transform: scale(1.03);
+}
+
+.sidebar-content {
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar:not(.is-expanded) .sidebar-content {
+  display: none;
+}
+
+/* Perfil circular en Sidebar (Boceto 1) */
+.sidebar-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.profile-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--white-pure);
+  border: 2.5px solid var(--black-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black-accent);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--black-accent);
+}
+
+.profile-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--white-pure);
+  border: 1px solid var(--black-border);
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.sidebar-divider {
+  border: none;
+  border-top: 2px solid var(--black-border);
+  margin: 4px 0;
+}
+
+/* 5 Botones rectangulares del menú hamburguesa */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-item:hover {
+  background-color: var(--blue-soft-card);
+  transform: translateX(3px);
+}
+
+.sidebar-item svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CONTENEDOR DERECHO + BARRA SUPERIOR DE NAVEGACIÓN
+   ========================================================================== */
+
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  min-height: 68px;
+  background-color: var(--blue-bg-topbar);
+  border-bottom: 2px solid var(--black-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+
+/* Marca Conecta Salud + Separador vertical exacto de los 3 bocetos */
+.brand-slot {
+  display: flex;
+  align-items: center;
+  padding-right: 16px;
+  border-right: 2px solid var(--black-border);
+  flex-shrink: 0;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--black-accent);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.brand-btn:hover {
+  background-color: var(--white-pure);
+  border-color: var(--black-border);
+}
+
+.brand-btn.is-active {
+  background-color: var(--white-pure);
+  border-color: var(--black-border);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2.5px;
+}
+
+.brand-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--blue-primary);
+  color: var(--white-pure);
+  font-weight: 900;
+  font-size: 1.05rem;
+  border: 1.5px solid var(--black-border);
+}
+
+/* Carrusel horizontal con flechas izquierda / derecha */
+.topbar-nav-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+
+.topbar-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--black-accent);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.topbar-tab:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Subrayado negro fiel al trazo manual de los bocetos */
+.topbar-tab.is-active {
+  background-color: var(--white-pure);
+  border-color: var(--black-border);
+  box-shadow: 0 2px 0 var(--black-border);
+}
+
+.topbar-tab.is-active .tab-label {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+}
+
+.topbar-tab svg {
+  flex-shrink: 0;
+}
+
+.nav-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--black-accent);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-arrow-btn:hover {
+  background-color: var(--blue-primary);
+  color: var(--white-pure);
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   ÁREA PRINCIPAL DE CONTENIDO
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* BOTONES REUTILIZABLES */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background-color: var(--black-accent);
+  color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background-color: var(--white-pure);
+  color: var(--black-accent);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background-color: var(--blue-soft-card);
+}
+
+/* ==========================================================================
+   PANTALLA 1: ORGANIZAR (BOCETO 1 - DROPZONE PUNTEADO CENTRAL)
+   ========================================================================== */
+
+.organizar-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 16px;
+}
+
+.schedule-dropzone {
+  width: 100%;
+  max-width: 540px;
+  min-height: 250px;
+  background-color: var(--white-pure);
+  border: 3px dashed var(--black-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.schedule-dropzone:hover,
+.schedule-dropzone.is-dragover {
+  background-color: var(--blue-soft-card);
+  border-color: var(--blue-primary-hover);
+  transform: translateY(-2px);
+}
+
+.upload-arrow-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background-color: var(--blue-bg-canvas);
+  border: 2.5px solid var(--black-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black-accent);
+}
+
+.dropzone-main-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--black-accent);
+  max-width: 420px;
+  margin: 0;
+}
+
+.dropzone-sub-text {
+  font-size: 0.88rem;
+  color: var(--black-muted);
+  margin: 0;
+}
+
+.dropzone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Tarjeta de horario vinculado tras adjuntar */
+.schedule-confirmed-card {
+  width: 100%;
+  max-width: 640px;
+  background-color: var(--white-pure);
+  border: 2.5px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.schedule-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.slot-pill {
+  background-color: var(--blue-soft-card);
+  border: 1.5px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   PANTALLA 2: BUSCAR (BOCETO 2 - BARRA PÍLDORA + SUGERENCIAS)
+   ========================================================================== */
+
+.buscar-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.search-pill-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--white-pure);
+  border: 2.5px solid var(--black-border);
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.search-pill-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--black-accent);
+  outline: none;
+}
+
+.search-pill-input::placeholder {
+  color: var(--black-muted);
+  font-weight: 600;
+}
+
+.suggestions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 8px;
+}
+
+.suggestions-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+  display: inline-block;
+  border-bottom: 2.5px solid var(--black-border);
+  padding-bottom: 4px;
+  width: fit-content;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggestion-row {
+  background-color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.suggestion-row:hover {
+  background-color: var(--blue-soft-card);
+  transform: translateX(4px);
+}
+
+.suggestion-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.suggestion-info p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--black-muted);
+}
+
+/* ==========================================================================
+   PANTALLA 3: NUESTRAS SEDES (BOCETO 3 - SPLIT 2 COLUMNAS: SEDES A/B/C | USUARIOS)
+   ========================================================================== */
+
+.sedes-split-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0;
+  min-height: 100%;
+  background-color: var(--white-off);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.sedes-left-col {
+  padding: 22px 24px;
+  border-right: 2px solid var(--black-border);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--blue-soft-card);
+}
+
+.sede-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sede-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--black-accent);
+}
+
+.sede-card {
+  position: relative;
+  background-color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px 42px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sede-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sede-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sede-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--black-muted);
+}
+
+.sede-actions-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.btn-mini {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1.5px solid var(--black-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--blue-bg-canvas);
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  background-color: var(--black-accent);
+  color: var(--white-pure);
+}
+
+/* Estrella de calificación / clasificación abajo a la derecha (Boceto 3) */
+.sede-rating-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--blue-bg-canvas);
+  border: 1.5px solid var(--black-border);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sede-rating-badge svg {
+  fill: var(--black-accent);
+}
+
+/* Columna derecha: Usuarios y reseñas por sede (Boceto 3) */
+.sedes-right-col {
+  padding: 22px 24px;
+  background-color: var(--white-pure);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.usuarios-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: center;
+  border-bottom: 2px solid var(--black-border);
+  padding-bottom: 8px;
+}
+
+.user-group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-group-label {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.user-review-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-review-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--blue-bg-canvas);
+  border: 2px solid var(--black-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-review-pill {
+  flex: 1;
+  background-color: var(--blue-soft-card);
+  border: 1.5px solid var(--black-border);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.84rem;
+}
+
+.user-review-pill strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   OTRAS VISTAS DEL SISTEMA (NOTIFICACIONES, RECORDATORIOS, FORMULARIO, TAREAS, CONECTA SALUD)
+   ========================================================================== */
+
+.panel-wrapper {
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-header-bar {
+  background-color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-header-bar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  background-color: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--black-border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  width: fit-content;
+}
+
+.badge-pending {
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-confirmed {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+/* Formulario Único */
+.form-card {
+  background-color: var(--white-pure);
+  border: 2.5px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 10px 12px;
+  border: 2px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--white-off);
+  font-size: 0.95rem;
+}
+
+/* Vista Institucional Conecta Salud (Sin funcionalidades de los 3 bocetos) */
+.institutional-hero {
+  background-color: var(--white-pure);
+  border: 2.5px solid var(--black-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.institutional-hero h1 {
+  margin: 0 0 10px 0;
+  font-size: 1.65rem;
+}
+
+.institutional-hero p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--black-muted);
+  max-width: 720px;
+}
+
+.emergency-strip {
+  background-color: var(--black-accent);
+  color: var(--white-pure);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   MODAL DE CONFIRMACIÓN Y TOAST
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--white-pure);
+  border: 3px solid var(--black-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(17, 24, 39, 0.25);
+}
+
+.modal-header {
+  background-color: var(--blue-bg-topbar);
+  border-bottom: 2px solid var(--black-border);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.modal-close {
+  background: var(--white-pure);
+  border: 2px solid var(--black-border);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 20px 18px;
+  font-size: 0.95rem;
+}
+
+.modal-footer {
+  padding: 12px 18px 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--black-accent);
+  color: var(--white-pure);
+  border: 2px solid var(--white-pure);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 1100;
+}
+
+.toast-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLET Y MÓVIL)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .sedes-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sedes-left-col {
+    border-right: none;
+    border-bottom: 2px solid var(--black-border);
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 12px;
+  }
+
+  .brand-slot {
+    border-right: none;
+    border-bottom: 2px solid var(--black-border);
+    padding-right: 0;
+    padding-bottom: 8px;
+    justify-content: space-between;
+  }
+
+  .topbar-tabs {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .main-content {
+    padding: 18px 14px;
+  }
+
+  .sidebar.is-expanded {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 900;
+    box-shadow: 10px 0 28px rgba(17, 24, 39, 0.25);
+  }
+}
